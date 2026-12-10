@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Haidar | IELTS & TOEFL Preparation — Ticon Institute</title>
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#121212',
+            surface: '#1A1A1A',
+            surfaceHover: '#222222',
+            borderDark: '#2C2C2C',
+            gold: '#C5A059',
+            goldLight: '#D8B878',
+            goldDark: '#9E7D3E',
+            offwhite: '#F5F5F5',
+            silver: '#A0A0A0',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #121212;
+      color: #F5F5F5;
+      overflow-x: hidden;
+    }
+    .gold-glow {
+      box-shadow: 0 0 35px rgba(197, 160, 89, 0.12);
+    }
+    .gold-border-top {
+      border-top: 3px solid #C5A059;
+    }
+    .diagonal-split {
+      background: linear-gradient(102deg, #121212 0%, #121212 56%, rgba(26, 26, 26, 0.85) 56.2%, #1A1A1A 100%);
+    }
+    @media (max-width: 1024px) {
+      .diagonal-split {
+        background: #121212;
+      }
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121212;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C2C2C;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A059;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-surface border border-gold text-offwhite px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+      <p id="toastMessage" class="text-sm font-medium"></p>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-borderDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Ticon Institute Logo & Title -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface border border-borderDark group-hover:border-gold transition-colors">
+          <svg class="w-7 h-7 text-gold" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ticon Institute Monogram">
+            <path d="M12 20H24V30H12V20Z" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M40 20H52V30H40V20Z" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M24 24V15C24 12.2386 26.2386 10 29 10H30C31.1046 10 32 10.8954 32 12V54H28V24" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 24V15C40 12.2386 37.7614 10 35 10H34C32.8954 10 32 10.8954 32 12V54H36V24" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display font-bold text-xs sm:text-sm tracking-[0.18em] text-gold uppercase leading-tight">
+            Ticon Institute
+          </span>
+          <span class="block font-display font-semibold text-[10px] sm:text-xs tracking-[0.14em] text-silver uppercase">
+            Of English Language · TTC (TOEFL Training Center)
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-silver">
+        <a href="#methodology" class="hover:text-gold transition-colors">Methodology</a>
+        <a href="#courses" class="hover:text-gold transition-colors">Course Plans</a>
+        <a href="#credentials" class="hover:text-gold transition-colors">Instructor</a>
+        <a href="#register" class="hover:text-gold transition-colors">Register</a>
+      </nav>
+
+      <!-- CTA Button & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#register" class="bg-gold hover:bg-goldLight text-obsidian font-display font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-all shadow-lg shadow-gold/10 active:scale-95">
+          Enroll Now
+        </a>
+        <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl bg-surface border border-borderDark text-offwhite hover:border-gold" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-surface border-b border-borderDark px-4 py-4 space-y-3">
+      <a href="#methodology" class="block py-2 text-sm font-medium text-offwhite hover:text-gold">Methodology</a>
+      <a href="#courses" class="block py-2 text-sm font-medium text-offwhite hover:text-gold">Course Plans</a>
+      <a href="#credentials" class="block py-2 text-sm font-medium text-offwhite hover:text-gold">Instructor &amp; Track Record</a>
+      <a href="#register" class="block py-2 text-sm font-medium text-gold">Class Registration</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative diagonal-split border-b border-borderDark overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Column: Typography & Interactive Module Pills -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-borderDark">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span class="font-display text-xs font-bold tracking-[0.16em] text-gold uppercase">
+              Preparation Classes · Monday – Friday · TTC (TOEFL Training Center)
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-offwhite">
+            Master the Architecture of
+            <span class="block text-gold mt-1">IELTS &amp; TOEFL.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-silver max-w-2xl leading-relaxed">
+            Stop memorizing rigid templates. Learn how the exam is engineered through structured, visual-first instruction across all four modules—composed and led by <strong class="text-offwhite font-semibold">Ali Haidar</strong>.
+          </p>
+
+          <!-- Interactive Skill Pills -->
+          <div class="space-y-3">
+            <p class="text-xs font-display font-semibold uppercase tracking-widest text-silver">
+              Click a module to inspect focus areas:
+            </p>
+            <div class="flex flex-wrap gap-3" id="skillPills">
+              <button type="button" data-skill="reading" class="skill-pill active px-5 py-2.5 rounded-full border border-gold bg-gold/15 text-offwhite font-medium text-sm transition-all cursor-pointer">
+                Reading
+              </button>
+              <button type="button" data-skill="listening" class="skill-pill px-5 py-2.5 rounded-full border border-gold/60 bg-surface hover:border-gold text-offwhite font-medium text-sm transition-all cursor-pointer">
+                Listening
+              </button>
+              <button type="button" data-skill="speaking" class="skill-pill px-5 py-2.5 rounded-full border border-gold/60 bg-surface hover:border-gold text-offwhite font-medium text-sm transition-all cursor-pointer">
+                Speaking
+              </button>
+              <button type="button" data-skill="writing" class="skill-pill px-5 py-2.5 rounded-full border border-gold/60 bg-surface hover:border-gold text-offwhite font-medium text-sm transition-all cursor-pointer">
+                Writing
+              </button>
+            </div>
+
+            <!-- Dynamic Module Preview Box -->
+            <div id="skillPreviewBox" class="p-4 rounded-2xl bg-surface/90 border border-borderDark max-w-xl transition-all">
+              <div class="flex items-center justify-between mb-1">
+                <span id="skillPreviewTitle" class="font-display font-bold text-sm text-gold">Academic &amp; General Reading Architecture</span>
+                <span class="text-[11px] uppercase tracking-wider text-silver bg-obsidian px-2.5 py-0.5 rounded-full border border-borderDark">Core Module</span>
+              </div>
+              <p id="skillPreviewDesc" class="text-sm text-silver leading-relaxed">
+                Deconstruct passage logic, locate distractor traps in True/False/Not Given questions, and execute timed scanning strategies for 40-question accuracy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#register" class="text-center bg-gold hover:bg-goldLight text-obsidian font-display font-bold text-sm sm:text-base px-8 py-4 rounded-xl transition-all shadow-xl shadow-gold/15">
+              Reserve Your Seat
+            </a>
+            <a href="#courses" class="text-center bg-surface hover:bg-surfaceHover text-offwhite border border-borderDark hover:border-gold font-display font-semibold text-sm sm:text-base px-8 py-4 rounded-xl transition-all">
+              Explore Course Plans
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Official Poster Showcase -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="relative rounded-3xl bg-surface border border-gold/60 p-3 sm:p-4 gold-glow overflow-hidden">
+            <div class="relative rounded-2xl overflow-hidden bg-obsidian border border-borderDark">
+              <img
+                id="heroPosterImg"
+                src="poster.png"
+                width="1728"
+                height="2304"
+                alt="Ticon Institute IELTS & TOEFL Preparation Classes - Composed by Ali Haidar"
+                class="w-full h-auto object-cover block"
+                fetchpriority="high"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-3">
+              <div class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderDark flex items-center justify-between">
+                <span class="text-[11px] text-silver uppercase tracking-wider">IELTS / TOEFL</span>
+                <span class="font-display font-bold text-xs text-gold">7.5–8.0 / 94</span>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-borderDark flex items-center justify-between">
+                <span class="text-[11px] text-silver uppercase tracking-wider">Experience</span>
+                <span class="font-display font-bold text-xs text-offwhite">5+ Years Lead</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Teaching Methodology -->
+  <section id="methodology" class="py-20 border-b border-borderDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="font-display font-bold text-xs tracking-[0.2em] text-gold uppercase">The Three-Pillar System</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-offwhite mt-2">
+          Engineered for Measurable Band Progression
+        </h2>
+        <p class="text-silver mt-3 text-base leading-relaxed">
+          Every class session at Ticon Institute integrates visual clarity, real computer-based exam mechanics, and continuous diagnostic feedback.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="group rounded-2xl bg-surface border border-borderDark hover:border-gold/70 p-7 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-obsidian border border-borderDark group-hover:border-gold flex items-center justify-center text-gold mb-6 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-offwhite mb-3">Visual LED Instruction</h3>
+          <p class="text-sm text-silver leading-relaxed">
+            Complex English syntax, Task 1 &amp; Task 2 essay blueprints, and reading passage traps are broken down visually on high-clarity displays so you grasp logic instantly instead of memorizing scripts.
+          </p>
+        </div>
+
+        <div class="group rounded-2xl bg-surface border border-borderDark hover:border-gold/70 p-7 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-obsidian border border-borderDark group-hover:border-gold flex items-center justify-center text-gold mb-6 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-offwhite mb-3">On-Screen Guided Testing</h3>
+          <p class="text-sm text-silver leading-relaxed">
+            Practice in authentic computer-delivered IELTS and TOEFL iBT environments with live instructor walkthroughs, pacing checkpoints, and real-time elimination techniques.
+          </p>
+        </div>
+
+        <div class="group rounded-2xl bg-surface border border-borderDark hover:border-gold/70 p-7 transition-all duration-300">
+          <div class="w-12 h-12 rounded-xl bg-obsidian border border-borderDark group-hover:border-gold flex items-center justify-center text-gold mb-6 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-offwhite mb-3">Weekly Reviews</h3>
+          <p class="text-sm text-silver leading-relaxed">
+            Every week concludes with individualized performance diagnostics—pinpointing recurring grammatical bottlenecks, speaking fluency gaps, and exact band score trajectories.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Course Plans -->
+  <section id="courses" class="py-20 border-b border-borderDark bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="font-display font-bold text-xs tracking-[0.2em] text-gold uppercase">Course Plans</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-offwhite mt-2">
+            Structured Tracks for Every Starting Level
+          </h2>
+          <p class="text-silver mt-2 text-sm sm:text-base">
+            All classes run <span class="text-offwhite font-medium">Monday – Friday</span>. Select a track below to pre-fill your registration.
+          </p>
+        </div>
+
+        <div class="inline-flex p-1 rounded-xl bg-surface border border-borderDark self-start">
+          <button type="button" data-filter="all" class="plan-filter active px-4 py-2 rounded-lg text-xs font-display font-bold bg-gold text-obsidian transition-all">
+            All Tracks (5)
+          </button>
+          <button type="button" data-filter="60" class="plan-filter px-4 py-2 rounded-lg text-xs font-display font-semibold text-silver hover:text-offwhite transition-all">
+            60 Sessions
+          </button>
+          <button type="button" data-filter="90" class="plan-filter px-4 py-2 rounded-lg text-xs font-display font-semibold text-silver hover:text-offwhite transition-all">
+            90 Sessions
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6" id="courseGrid">
+        <div data-sessions="60" class="course-card rounded-2xl bg-surface border border-borderDark gold-border-top p-7 flex flex-col justify-between hover:border-gold/60 transition-all">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-offwhite">Pre-Starter</h3>
+                <p class="text-gold font-medium text-sm mt-1">60 sessions · 1 hr/day</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-obsidian border border-borderDark text-xs text-silver font-medium">
+                Foundation
+              </span>
+            </div>
+            <p class="text-sm text-silver mt-4 leading-relaxed">
+              Designed for learners building core academic grammar, sentence architecture, and active vocabulary before tackling full-speed exam papers.
+            </p>
+            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-offwhite/90">
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> Structural English syntax &amp; tense accuracy</li>
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> Guided reading &amp; listening comprehension drills</li>
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> Step-by-step paragraph &amp; speaking confidence</li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-5 border-t border-borderDark flex items-center justify-between">
+            <span class="text-xs text-silver">Mon – Fri Schedule</span>
+            <button type="button" onclick="selectPlan('Pre-Starter')" class="bg-obsidian hover:bg-gold text-gold hover:text-obsidian border border-gold font-display font-bold text-xs px-5 py-2.5 rounded-xl transition-all cursor-pointer">
+              Select Pre-Starter →
+            </button>
+          </div>
+        </div>
+
+        <div data-sessions="60" class="course-card rounded-2xl bg-surface border border-borderDark gold-border-top p-7 flex flex-col justify-between hover:border-gold/60 transition-all">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-offwhite">Condensed</h3>
+                <p class="text-gold font-medium text-sm mt-1">60 sessions · 8 weeks</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-obsidian border border-borderDark text-xs text-silver font-medium">
+                Fast-Track
+              </span>
+            </div>
+            <p class="text-sm text-silver mt-4 leading-relaxed">
+              An intensive 8-week sprint for candidates who already have solid English fundamentals and need rapid exam strategy, pacing, and score optimization.
+            </p>
+            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-offwhite/90">
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> High-frequency question-type blueprints</li>
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> Strict time-management drills across all 4 skills</li>
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> Weekly full-length simulated mock reviews</li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-5 border-t border-borderDark flex items-center justify-between">
+            <span class="text-xs text-silver">Mon – Fri Schedule</span>
+            <button type="button" onclick="selectPlan('TOEFL-Condensed')" class="bg-obsidian hover:bg-gold text-gold hover:text-obsidian border border-gold font-display font-bold text-xs px-5 py-2.5 rounded-xl transition-all cursor-pointer">
+              Select Condensed →
+            </button>
+          </div>
+        </div>
+
+        <div data-sessions="90" class="course-card rounded-2xl bg-surface border border-borderDark gold-border-top p-7 flex flex-col justify-between hover:border-gold/60 transition-all">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-offwhite">Extended</h3>
+                <p class="text-gold font-medium text-sm mt-1">90 sessions · 3 months</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-obsidian border border-borderDark text-xs text-silver font-medium">
+                Progressive
+              </span>
+            </div>
+            <p class="text-sm text-silver mt-4 leading-relaxed">
+              A balanced 3-month progression combining foundational reinforcement with deep exam practice—ideal for steady, sustainable band score jumps.
+            </p>
+            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-offwhite/90">
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> Gradual transition from core skills to timed tests</li>
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> Extensive Writing Task 1 &amp; Task 2 feedback cycles</li>
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> 12 consecutive weeks of diagnostic evaluations</li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-5 border-t border-borderDark flex items-center justify-between">
+            <span class="text-xs text-silver">Mon – Fri Schedule</span>
+            <button type="button" onclick="selectPlan('TOEFL-Extended')" class="bg-obsidian hover:bg-gold text-gold hover:text-obsidian border border-gold font-display font-bold text-xs px-5 py-2.5 rounded-xl transition-all cursor-pointer">
+              Select Extended →
+            </button>
+          </div>
+        </div>
+
+        <div data-sessions="90" class="course-card rounded-2xl bg-surface border border-gold/50 gold-border-top p-7 flex flex-col justify-between relative shadow-xl shadow-gold/5">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-display font-bold text-2xl text-offwhite">Complete</h3>
+                <p class="text-gold font-medium text-sm mt-1">90 sessions · 3 months</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-gold text-obsidian text-xs font-display font-bold">
+                Flagship Mastery
+              </span>
+            </div>
+            <p class="text-sm text-silver mt-4 leading-relaxed">
+              Our most comprehensive end-to-end preparation program targeting Band 7.5+ / TOEFL 95+, featuring full mock testing and intensive speaking/writing clinics.
+            </p>
+            <ul class="mt-5 space-y-2 text-xs sm:text-sm text-offwhite/90">
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> Full mastery of Reading, Listening, Speaking &amp; Writing</li>
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> Individual essay grading &amp; 1-on-1 speaking mocks</li>
+              <li class="flex items-center gap-2"><span class="text-gold">•</span> Complete readiness audit before test booking</li>
+            </ul>
+          </div>
+          <div class="mt-7 pt-5 border-t border-borderDark flex items-center justify-between">
+            <span class="text-xs text-silver">Mon – Fri Schedule</span>
+            <button type="button" onclick="selectPlan('TOEFL-Extended')" class="bg-gold hover:bg-goldLight text-obsidian font-display font-bold text-xs px-5 py-2.5 rounded-xl transition-all cursor-pointer">
+              Select Complete →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div data-sessions="30" class="course-card rounded-2xl bg-surface border border-borderDark p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="font-display font-bold text-lg sm:text-xl text-gold">Single Skill Focus</span>
+            <span class="text-silver">·</span>
+            <span class="font-display font-semibold text-sm sm:text-base text-offwhite">30 sessions · Classes Monday – Friday</span>
+          </div>
+          <p class="text-sm text-silver max-w-2xl">
+            Need to raise a specific band score in <strong class="text-offwhite font-medium">Writing</strong>, <strong class="text-offwhite font-medium">Speaking</strong>, <strong class="text-offwhite font-medium">Reading</strong>, or <strong class="text-offwhite font-medium">Listening</strong>? Enroll in a targeted 30-session module clinic.
+          </p>
+        </div>
+        <button type="button" onclick="selectPlan('Speaking-orientation Class')" class="shrink-0 bg-obsidian hover:bg-gold text-gold hover:text-obsidian border border-gold font-display font-bold text-xs sm:text-sm px-6 py-3 rounded-xl transition-all cursor-pointer">
+          Select Single Skill →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: About the Instructor & Academic Track Record -->
+  <section id="credentials" class="py-20 border-b border-borderDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="font-display font-bold text-xs tracking-[0.2em] text-gold uppercase">About the Instructor</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-offwhite leading-tight">
+            Curriculum Design Rooted in Real Exam Mechanics
+          </h2>
+          <p class="text-sm sm:text-base text-silver leading-relaxed">
+            As the academic lead for IELTS and TOEFL preparation at <strong class="text-offwhite font-medium">Ticon Institute of English Language · TTC (TOEFL Training Center)</strong>, Ali Haidar brings over five years of dedicated experience running independent training programs and authoring structured language curricula.
+          </p>
+          <p class="text-sm sm:text-base text-silver leading-relaxed">
+            Having personally achieved top-tier scores (<span class="text-gold font-medium">IELTS 7.5–8.0</span> and <span class="text-gold font-medium">TOEFL iBT 94</span>) and developed instructional modules for <strong class="text-offwhite font-medium">TTC (TOEFL Training Center)</strong>, his teaching removes guesswork—replacing vague tips with repeatable structural frameworks.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl bg-surface border border-borderDark">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-gold">01 · Institutional Leadership</span>
+            <h3 class="font-display font-bold text-lg text-offwhite mt-2">Ticon Institute Lead</h3>
+            <p class="text-sm text-silver mt-2 leading-relaxed">
+              Designing and delivering flagship IELTS &amp; TOEFL preparation tracks with visual LED instruction and weekly diagnostic benchmarks.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-surface border border-borderDark">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-gold">02 · Center Founder</span>
+            <h3 class="font-display font-bold text-lg text-offwhite mt-2">5 Years Independent Operation</h3>
+            <p class="text-sm text-silver mt-2 leading-relaxed">
+              Established and directed a specialized TOEFL &amp; IELTS academy, mentoring hundreds of university and immigration applicants.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-surface border border-borderDark">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-gold">03 · Curriculum Architecture</span>
+            <h3 class="font-display font-bold text-lg text-offwhite mt-2">Course Developer (TTC — TOEFL Training Center)</h3>
+            <p class="text-sm text-silver mt-2 leading-relaxed">
+              Authored structured English syntax, academic reading, and exam-readiness syllabi engineered for clarity and retention.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-surface border border-borderDark">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-gold">04 · Proven Mastery</span>
+            <h3 class="font-display font-bold text-lg text-offwhite mt-2">First-Hand Exam Performance</h3>
+            <p class="text-sm text-silver mt-2 leading-relaxed">
+              Every strategy taught in class is battle-tested against official IELTS and TOEFL iBT scoring rubrics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Class Registration & Direct Mailchimp Integration -->
+  <section id="register" class="py-20 bg-obsidian">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="font-display font-bold text-xs tracking-[0.2em] text-gold uppercase">Enrollment &amp; Assessment</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-offwhite mt-2">
+          Reserve Your Seat at Ticon Institute
+        </h2>
+        <p class="text-silver mt-3 text-sm sm:text-base">
+          Complete the form below to register directly into our Mailchimp audience without leaving this page.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-surface border border-borderDark p-6 sm:p-10 gold-glow">
+        <form id="ticonRegistrationForm" action="https://facebook.us17.list-manage.com/subscribe/post?u=3d198780708c27c7bae1317a9&amp;id=d2bba2a5b2&amp;f_id=003fd3e3f0" method="POST" class="space-y-6">
+          <div aria-hidden="true" style="position: absolute; left: -5000px;">
+            <input type="text" name="b_3d198780708c27c7bae1317a9_d2bba2a5b2" tabindex="-1" value="" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="mce-FNAME" class="block text-xs font-display font-bold uppercase tracking-wider text-gold mb-2">First Name *</label>
+              <input type="text" id="mce-FNAME" name="FNAME" required placeholder="First name" class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-gold px-4 py-3 text-sm text-offwhite outline-none transition-colors" />
+            </div>
+            <div>
+              <label for="mce-LNAME" class="block text-xs font-display font-bold uppercase tracking-wider text-gold mb-2">Last Name</label>
+              <input type="text" id="mce-LNAME" name="LNAME" placeholder="Last name" class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-gold px-4 py-3 text-sm text-offwhite outline-none transition-colors" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div>
+              <label for="mce-EMAIL" class="block text-xs font-display font-bold uppercase tracking-wider text-gold mb-2">Email Address *</label>
+              <input type="email" id="mce-EMAIL" name="EMAIL" required placeholder="student@example.com" class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-gold px-4 py-3 text-sm text-offwhite outline-none transition-colors" />
+            </div>
+            <div>
+              <label for="mce-MMERGE9" class="block text-xs font-display font-bold uppercase tracking-wider text-gold mb-2">Phone / WhatsApp *</label>
+              <input type="tel" id="mce-MMERGE9" name="MMERGE9" required placeholder="+92 3XX XXXXXXX" class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-gold px-4 py-3 text-sm text-offwhite outline-none transition-colors" />
+            </div>
+            <div>
+              <label for="mce-MMERGE8" class="block text-xs font-display font-bold uppercase tracking-wider text-gold mb-2">Age</label>
+              <input type="text" id="mce-MMERGE8" name="MMERGE8" placeholder="e.g. 21" class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-gold px-4 py-3 text-sm text-offwhite outline-none transition-colors" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="mce-MMERGE3" class="block text-xs font-display font-bold uppercase tracking-wider text-gold mb-2">Course Variant *</label>
+              <select id="mce-MMERGE3" name="MMERGE3" required class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-gold px-4 py-3 text-sm text-offwhite outline-none transition-colors">
+                <option value="" disabled selected>Choose a Course Variant</option>
+                <option value="Pre-Starter">Pre-Starter</option>
+                <option value="TOEFL-Condensed">TOEFL-Condensed</option>
+                <option value="TOEFL-Extended">TOEFL-Extended</option>
+                <option value="Essay and Paragraph Writing Class">Essay and Paragraph Writing Class</option>
+                <option value="Creative Writing Class">Creative Writing Class</option>
+                <option value="Business Writing Class">Business Writing Class</option>
+                <option value="Vocabulary Builder Class">Vocabulary Builder Class</option>
+                <option value="Speaking-orientation Class">Speaking-orientation Class</option>
+              </select>
+            </div>
+            <div>
+              <label for="mce-MMERGE4" class="block text-xs font-display font-bold uppercase tracking-wider text-gold mb-2">Time Period</label>
+              <select id="mce-MMERGE4" name="MMERGE4" class="w-full rounded-xl bg-obsidian border border-borderDark focus:border-gold px-4 py-3 text-sm text-offwhite outline-none transition-colors">
+                <option value="">Choose a Timing</option>
+                <option value="Morning time (8-9 am, 9-10am, 10-11 am, 11-12am)">Morning time (8-9 am, 9-10am, 10-11 am, 11-12am)</option>
+                <option value="Afternoon time (12-1 pm , 1-2 pm, 2-3 pm)">Afternoon time (12-1 pm , 1-2 pm, 2-3 pm)</option>
+                <option value="Pre-Evening time (3-4 pm, 4-5 pm, 5-6 pm)">Pre-Evening time (3-4 pm, 4-5 pm, 5-6 pm)</option>
+                <option value="Evening time (6-7 pm, 7-8 pm, 8-9 pm)">Evening time (6-7 pm, 7-8 pm, 8-9 pm)</option>
+                <option value="Night time (9-10 pm)">Night time (9-10 pm)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="formFeedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-silver">
+              Submits directly to Mailchimp in the background—no page redirect.
+            </p>
+            <button type="submit" id="registerSubmitBtn" class="w-full sm:w-auto bg-gold hover:bg-goldLight text-obsidian font-display font-bold text-sm px-8 py-4 rounded-xl transition-all shadow-xl shadow-gold/15 cursor-pointer">
+              Complete Registration
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-borderDark bg-obsidian py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver">
+      <p><strong class="text-gold">Ticon Institute of English Language</strong> · TTC (TOEFL Training Center)</p>
+      <p>IELTS &amp; TOEFL Preparation by Ali Haidar</p>
+    </div>
+  </footer>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    const skillDetails = {
+      reading: {
+        title: 'Academic & General Reading Architecture',
+        desc: 'Deconstruct passage logic, locate distractor traps in True/False/Not Given questions, and execute timed scanning strategies for 40-question accuracy.'
+      },
+      listening: {
+        title: 'Active Listening & Distractor Recognition',
+        desc: 'Track speaker attitude shifts, multi-speaker dialogues, and academic lectures while filtering out self-corrections and distractors.'
+      },
+      speaking: {
+        title: 'Structured Speaking & Fluency Precision',
+        desc: 'Build clear, well-organized responses under time pressure with natural lexical range, coherence, and pronunciation control.'
+      },
+      writing: {
+        title: 'Task 1 & Task 2 Analytical Writing',
+        desc: 'Master essay structure, data synthesis, argument progression, and grammatical accuracy aligned with official scoring criteria.'
+      }
+    };
+
+    const skillPills = document.querySelectorAll('.skill-pill');
+    const skillTitle = document.getElementById('skillPreviewTitle');
+    const skillDesc = document.getElementById('skillPreviewDesc');
+
+    skillPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        skillPills.forEach((p) => {
+          p.classList.remove('active', 'border-gold', 'bg-gold/15');
+          p.classList.add('border-gold/60', 'bg-surface');
+        });
+        pill.classList.add('active', 'border-gold', 'bg-gold/15');
+        pill.classList.remove('border-gold/60', 'bg-surface');
+
+        const key = pill.getAttribute('data-skill');
+        if (skillDetails[key]) {
+          skillTitle.textContent = skillDetails[key].title;
+          skillDesc.textContent = skillDetails[key].desc;
+        }
+      });
+    });
+
+    const filterButtons = document.querySelectorAll('.plan-filter');
+    const courseCards = document.querySelectorAll('.course-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-gold', 'text-obsidian', 'font-bold');
+          b.classList.add('text-silver', 'font-semibold');
+        });
+        btn.classList.add('active', 'bg-gold', 'text-obsidian', 'font-bold');
+        btn.classList.remove('text-silver', 'font-semibold');
+
+        const filter = btn.getAttribute('data-filter');
+        courseCards.forEach((card) => {
+          const sessions = card.getAttribute('data-sessions');
+          if (filter === 'all' || sessions === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    function selectPlan(variantValue) {
+      const selectEl = document.getElementById('mce-MMERGE3');
+      if (selectEl) {
+        const optionExists = Array.from(selectEl.options).some((opt) => opt.value === variantValue);
+        if (optionExists) {
+          selectEl.value = variantValue;
+        }
+      }
+      document.getElementById('register')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden', 'translate-y-4', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 4000);
+    }
+
+    const regForm = document.getElementById('ticonRegistrationForm');
+    const submitBtn = document.getElementById('registerSubmitBtn');
+    const feedbackEl = document.getElementById('formFeedback');
+    const MAILCHIMP_JSONP_URL =
+      'https://facebook.us17.list-manage.com/subscribe/post-json?u=3d198780708c27c7bae1317a9&id=d2bba2a5b2&f_id=003fd3e3f0';
+
+    function setFeedback(type, message) {
+      feedbackEl.classList.remove('hidden', 'bg-emerald-950/70', 'border-emerald-500/60', 'text-emerald-200', 'bg-rose-950/70', 'border-rose-500/60', 'text-rose-200');
+      feedbackEl.classList.add('border');
+      if (type === 'success') {
+        feedbackEl.classList.add('bg-emerald-950/70', 'border-emerald-500/60', 'text-emerald-200');
+      } else {
+        feedbackEl.classList.add('bg-rose-950/70', 'border-rose-500/60', 'text-rose-200');
+      }
+      feedbackEl.textContent = message;
+    }
+
+    regForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('mce-EMAIL').value.trim();
+      const fname = document.getElementById('mce-FNAME').value.trim();
+      const lname = document.getElementById('mce-LNAME').value.trim();
+      const phone = document.getElementById('mce-MMERGE9').value.trim();
+      const age = document.getElementById('mce-MMERGE8').value.trim();
+      const course = document.getElementById('mce-MMERGE3').value;
+      const timing = document.getElementById('mce-MMERGE4').value;
+      const honeypot = regForm.querySelector('input[name="b_3d198780708c27c7bae1317a9_d2bba2a5b2"]')?.value || '';
+
+      if (!email || !fname || !phone || !course) {
+        setFeedback('error', 'Please complete First Name, Email Address, Phone / WhatsApp, and Course Variant.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const callbackName = 'mcJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+      const script = document.createElement('script');
+
+      const finish = (result) => {
+        clearTimeout(timer);
+        if (script.parentNode) script.parentNode.removeChild(script);
+        delete window[callbackName];
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Complete Registration';
+
+        if (result && result.result === 'error' && result.msg && !result.msg.toLowerCase().includes('already subscribed')) {
+          const clean = result.msg.replace(/<[^>]*>/g, '');
+          setFeedback('error', clean || 'Unable to register. Please verify your details.');
+          return;
+        }
+
+        regForm.reset();
+        const successText = 'Registration complete for ' + fname + '. Submitted directly to Mailchimp without leaving this page.';
+        setFeedback('success', successText);
+        showToast('Registration sent to Mailchimp');
+      };
+
+      const timer = setTimeout(() => finish({ result: 'success' }), 7000);
+      window[callbackName] = finish;
+
+      const params = new URLSearchParams({
+        EMAIL: email,
+        FNAME: fname,
+        LNAME: lname,
+        MMERGE9: phone,
+        MMERGE8: age,
+        MMERGE3: course,
+        MMERGE4: timing,
+        ['b_3d198780708c27c7bae1317a9_d2bba2a5b2']: honeypot,
+        c: callbackName
+      });
+
+      script.src = MAILCHIMP_JSONP_URL + '&' + params.toString();
+      script.onerror = () => finish({ result: 'error', msg: 'Connection error while reaching Mailchimp.' });
+      document.body.appendChild(script);
+    });
+  </script>
+</body>
+</html>
